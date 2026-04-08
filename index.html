@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystic Studios | Luxury Photography</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --text-white: #ffffff;
+            --text-muted: #aaaaaa;
+            --gold: #D4AF37;
+            --gold-dim: rgba(212, 175, 55, 0.2);
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+        }
+
+        .gold-text {
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 5%;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 5%;
+            border-bottom: 1px solid var(--gold-dim);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+        }
+
+        .logo span { color: var(--gold); }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 1px;
+            background-color: var(--text-white);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 0;
+            transition: transform 4s ease;
+            transform: scale(1.05);
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide.active .slide-bg {
+            transform: scale(1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(10,10,10,0.9) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 90%;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin: 20px 0;
+            line-height: 1.1;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--gold);
+            color: var(--text-white);
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 40px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 15px;
+        }
+
+        .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background-color: var(--gold);
+            transform: scale(1.3);
+        }
+
+        /* --- Sections --- */
+        .intro {
+            padding: 120px 5%;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .intro h2 {
+            font-size: 2.5rem;
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+
+        .portfolio { padding: 0 5% 100px; }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .port-card {
+            position: relative;
+            aspect-ratio: 2/3;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: var(--bg-darker);
+        }
+
+        .port-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+            filter: brightness(0.6);
+        }
+
+        .port-card:hover img {
+            transform: scale(1.05);
+            filter: brightness(0.3);
+        }
+
+        .port-info {
+            position: absolute;
+            bottom: 30px; left: 20px; right: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .port-card:hover .port-info {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Stats --- */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 100px 5%;
+            background-color: var(--bg-darker);
+            border-top: 1px solid var(--gold-dim);
+            border-bottom: 1px solid var(--gold-dim);
+        }
+
+        .stat-item { text-align: center; }
+        .stat-item h2 { font-size: 4rem; margin-bottom: 10px; }
+
+        /* --- Blog --- */
+        .blog-section { padding: 120px 5%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 15px; }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .blog-card img {
+            width: 100%; aspect-ratio: 4/3;
+            object-fit: cover;
+            margin-bottom: 20px;
+            filter: grayscale(80%);
+            transition: 0.4s;
+        }
+
+        .blog-card:hover img { filter: grayscale(0%); }
+        .blog-meta { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; }
+        .blog-card h3 { font-size: 1.4rem; margin-bottom: 20px; }
+
+        .read-more {
+            color: var(--gold); text-decoration: none; font-size: 0.8rem;
+            text-transform: uppercase; border-bottom: 1px solid var(--gold); padding-bottom: 5px;
+        }
+
+        /* --- Footer --- */
+        .site-footer { background-color: var(--bg-darker); padding: 100px 5% 50px; }
+        .insta-header { text-align: center; margin-bottom: 50px; }
+        .insta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 80px; }
+        .insta-grid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; filter: brightness(0.6); transition: 0.3s; }
+        .insta-grid img:hover { filter: brightness(1); }
+
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 50px; border-bottom: 1px solid #222; margin-bottom: 30px;
+        }
+
+        .footer-logo h2 { font-size: 2.5rem; letter-spacing: 5px; }
+        .footer-logo span { color: var(--gold); }
+        .footer-contact p, .footer-phone p { color: var(--text-muted); margin-bottom: 10px; }
+        .socials span { cursor: pointer; margin-right: 10px; }
+        .socials span:hover { color: var(--gold); }
+        .copyright { text-align: center; font-size: 0.8rem; color: #555; }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 992px) {
+            .portfolio-grid, .blog-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-content h1 { font-size: 3.5rem; }
+        }
+        @media (max-width: 768px) {
+            .portfolio-grid, .blog-grid, .insta-grid { grid-template-columns: 1fr; }
+            .stats { flex-direction: column; gap: 40px; }
+            .footer-bottom { flex-direction: column; gap: 30px; text-align: center; }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo">MYSTIC<span>.</span></div>
+        <div class="menu-btn">MENU <div class="hamburger"><span></span><span></span></div></div>
+    </nav>
+
+    <header class="hero">
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=1920" alt="Wedding" class="slide-bg">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="gold-text">YOUR LOVE, OUR PASSION</p>
+                <h1>Beautiful<br>Photographs</h1>
+                <a href="#contact" class="btn-gold">Discover More</a>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1920" alt="Details" class="slide-bg">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="gold-text">TIMELESS MEMORIES</p>
+                <h1>Elegance in<br>Every Frame</h1>
+                <a href="#contact" class="btn-gold">Discover More</a>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+        </div>
+    </header>
+
+    <section class="intro fade-in">
+        <h2>REDEFINING WEDDING FILMS <br> <span class="gold-text">THROUGH STORY TELLING</span></h2>
+        <p>Our wedding films are tailor-made for your big day. We make it feel personal and earthy to you, with real emotions and sounds captured through candid moments.</p>
+    </section>
+
+    <section class="portfolio">
+        <div class="portfolio-grid">
+            <div class="port-card fade-in">
+                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&q=80&w=800" alt="Portfolio 1">
+                <div class="port-info">
+                    <p class="gold-text">EN KANAVIL</p>
+                    <h3>Kaviya & Rahul</h3>
+                </div>
+            </div>
+            <div class="port-card fade-in" style="transition-delay: 0.1s;">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800" alt="Portfolio 2">
+                <div class="port-info">
+                    <p class="gold-text">EMOTIONS</p>
+                    <h3>Sanjana & Gokul</h3>
+                </div>
+            </div>
+            <div class="port-card fade-in" style="transition-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=800" alt="Portfolio 3">
+                <div class="port-info">
+                    <p class="gold-text">FOREVER TOGETHER</p>
+                    <h3>Priya & Naveen</h3>
+                </div>
+            </div>
+            <div class="port-card fade-in" style="transition-delay: 0.3s;">
+                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=800" alt="Portfolio 4">
+                <div class="port-info">
+                    <p class="gold-text">A VIBRANT CELEBRATION</p>
+                    <h3>Malavika & Sanjay</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats fade-in">
+        <div class="stat-item">
+            <h2 class="gold-text">123</h2>
+            <p>CUPS OF COFFEE</p>
+        </div>
+        <div class="stat-item">
+            <h2 class="gold-text">743</h2>
+            <p>HAPPY COUPLES</p>
+        </div>
+        <div class="stat-item">
+            <h2 class="gold-text">15</h2>
+            <p>YEARS OF PASSION</p>
+        </div>
+    </section>
+
+    <section class="blog-section fade-in">
+        <div class="section-title">
+            <h2>READ OUR BLOG</h2>
+            <p class="gold-text">Inspiration, Stories & Tips For Your Big Day</p>
+        </div>
+        <div class="blog-grid">
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=800" alt="Blog 1">
+                <p class="blog-meta">Blog — Mystic Studios</p>
+                <h3>Best Pre-Wedding Photography Ideas</h3>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&q=80&w=800" alt="Blog 2">
+                <p class="blog-meta">Blog — Mystic Studios</p>
+                <h3>The Secret Tips Mystic Brides Follow</h3>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&q=80&w=800" alt="Blog 3">
+                <p class="blog-meta">Blog — Mystic Studios</p>
+                <h3>Capturing Cultural Nuances</h3>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="insta-header">
+            <h2>FOLLOW US ON INSTAGRAM</h2>
+            <p class="gold-text">@Mysticstudios_Photography</p>
+        </div>
+        <div class="insta-grid">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=600" alt="Ig 1">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=600" alt="Ig 2">
+            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=800" alt="Ig 3">
+            <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&q=80&w=600" alt="Ig 4">
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-contact">
+                <p>contact@mysticstudios.in</p>
+                <div class="socials">
+                    <span>FB</span><span>IG</span><span>YT</span>
+                </div>
+            </div>
+            <div class="footer-logo">
+                <h2>MYSTIC<span>.</span></h2>
+            </div>
+            <div class="footer-phone">
+                <p>Reach Us</p>
+                <p class="gold-text">+91 98942 22928</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© Copyrights Mystic Studios. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Hero Slider Logic
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let sliderInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slideIndex = index;
+            if (slideIndex >= slides.length) slideIndex = 0;
+            if (slideIndex < 0) slideIndex = slides.length - 1;
+            
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+        }
+
+        function nextSlide() { showSlide(slideIndex + 1); }
+        function currentSlide(index) { showSlide(index); resetInterval(); }
+
+        function resetInterval() {
+            clearInterval(sliderInterval);
+            sliderInterval = setInterval(nextSlide, 5000);
+        }
+        
+        sliderInterval = setInterval(nextSlide, 5000);
+
+        // Scroll Reveal Animation
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const appearOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        fadeElements.forEach(el => appearOnScroll.observe(el));
+    </script>
+</body>
+</html>
